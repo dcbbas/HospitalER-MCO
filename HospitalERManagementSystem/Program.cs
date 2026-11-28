@@ -69,6 +69,24 @@ namespace HospitalERManagementSystem
 
             Console.WriteLine($"\nRemaining actions: {procedureHistory.Count} (IsEmpty: {procedureHistory.IsEmpty()})");
             procedureHistory.Display();
+            Console.WriteLine("\n=== DAY 3: CUSTOM PRIORITY QUEUE ADT TEST ===");
+
+            CustomPriorityQueue<Patient> triageQueue = new CustomPriorityQueue<Patient>();
+            triageQueue.Enqueue(new Patient("P003", "Liza Cruz", 34, "Mild Cough", 4), 4);
+            triageQueue.Enqueue(new Patient("P004", "Marco Diaz", 52, "Chest Pain", 1), 1);
+            triageQueue.Enqueue(new Patient("P005", "Nina Lim", 19, "High Fever", 2), 2);
+
+            Console.WriteLine("\nCurrent Triage Queue (Highest priority first):");
+            triageQueue.Display();
+
+            Console.WriteLine("\nMost critical next patient (Peek):");
+            Console.WriteLine(triageQueue.Peek());
+
+            Console.WriteLine("\nTreating most critical patient (Dequeue):");
+            Console.WriteLine(triageQueue.Dequeue());
+
+            Console.WriteLine($"\nRemaining in triage: {triageQueue.Count} (IsEmpty: {triageQueue.IsEmpty()})");
+            triageQueue.Display();
             Console.WriteLine("\nPress any key to exit...");
             Console.ReadKey();
         }
