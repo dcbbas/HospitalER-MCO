@@ -52,7 +52,23 @@ namespace HospitalERManagementSystem
 
             Console.WriteLine($"\nRemaining in queue: {erQueue.Count} (IsEmpty: {erQueue.IsEmpty()})");
             erQueue.Display();
+            Console.WriteLine("\n=== DAY 3: CUSTOM STACK ADT TEST ===");
 
+            CustomStack<ProcedureAction> procedureHistory = new CustomStack<ProcedureAction>();
+            procedureHistory.Push(new ProcedureAction("A001", "P001", "Triage Assessment", "Recorded vitals and fever"));
+            procedureHistory.Push(new ProcedureAction("A002", "P001", "Administer Medication", "Gave paracetamol 500mg"));
+
+            Console.WriteLine("\nCurrent Procedure Stack (Top first):");
+            procedureHistory.Display();
+
+            Console.WriteLine("\nLatest action (Peek):");
+            Console.WriteLine(procedureHistory.Peek());
+
+            Console.WriteLine("\nUndoing last action (Pop):");
+            Console.WriteLine(procedureHistory.Pop());
+
+            Console.WriteLine($"\nRemaining actions: {procedureHistory.Count} (IsEmpty: {procedureHistory.IsEmpty()})");
+            procedureHistory.Display();
             Console.WriteLine("\nPress any key to exit...");
             Console.ReadKey();
         }
