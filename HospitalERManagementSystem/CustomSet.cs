@@ -6,6 +6,7 @@ namespace HospitalERManagementSystem
     {
         private class Node
         {
+
             public T Data;
             public Node? Next;
 
